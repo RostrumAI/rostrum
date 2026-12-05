@@ -1,19 +1,7 @@
 {
     "$schema": "https://biomejs.dev/schemas/2.5.7/schema.json",
     "files": {
-        "includes": [
-            "**",
-            "!node_modules",
-            "!dist",
-            "!tmp",
-            "!dev-docs",
-            "!packages/workflow/src/fixtures/invalid-parse",
-            "!*.dump",
-            "!bun.lock",
-            "!apis/control-api/openapi.json",
-            "!apis/daemon/openapi.json",
-            "!packages/api-client/src/generated.ts"
-        ]
+        "includes": ["**", "!node_modules", "!dist", "!tmp", "!*.dump", "!bun.lock"]
     },
     "formatter": {
         "enabled": true,

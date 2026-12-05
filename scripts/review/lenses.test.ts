@@ -92,7 +92,7 @@ describe("lens selection", () => {
     });
 
     test("runs the documentation lens for prose and for source that carries comments", () => {
-        expect(selectedFor("dev-docs/strategy/product-roadmap.md")).toContain("documentation");
+        expect(selectedFor("PLAN.md")).toContain("documentation");
         expect(selectedFor("packages/workflow/src/parse/json-source-parser.ts")).toContain(
             "documentation",
         );

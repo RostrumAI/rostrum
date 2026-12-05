@@ -186,10 +186,10 @@ schema or decoder that can actually fail.
 ## 5. Identity and HTTP contract
 
 ### REPO-CONTRACT-01 — Do not restate the identifier scheme in code
-The identifier scheme, its version, and its generating library are defined by the decision documents;
+The identifier scheme, its version, and its generating library are implementation details;
 source, comments, and schema descriptions refer to an id as an id.
 **Applies to:** `apps/**`, `apis/**`, `packages/**` · **Check:** mechanical · **Severity:** medium
-**Flag:** `UUIDv7`, a UUID library name, or the id version in a comment, TSDoc, identifier, or schema description (documents under `dev-docs/**` are the exception).
+**Flag:** `UUIDv7`, a UUID library name, or the id version in a comment, TSDoc, identifier, or schema description.
 **Evidence:** PR #12 `apps/control-api/src/features/workflows/create.ts:23` — "No need to keep mentioning server-minted IDs everywhere"; `publish.ts:22` — "We also don't need to declare UUIDv7 everywhere. Remove all mentions of it across the codebase"; `retrieve-draft.ts:16` — "UUIDv7 unnecessary mention"; `retrieve-revision.ts:16` — "UUIDv7 mentions again".
 
 ### REPO-CONTRACT-02 — Mint identifiers on the server, never accept a client-minted id
@@ -248,7 +248,7 @@ functions take a `get` prefix, and a generic verb on a narrowly scoped helper is
 ### REPO-NAME-02 — Use the terminology the current decisions define
 Names and prose follow the governed terms; do not reintroduce a retired concept under a new name or
 rename an established one without the decision record.
-**Applies to:** `apps/**`, `apis/**`, `packages/**`, `dev-docs/**`, `**/*.md` · **Check:** judgment · **Severity:** low
+**Applies to:** `apps/**`, `apis/**`, `packages/**`, `**/*.md` · **Check:** judgment · **Severity:** low
 **Flag:** A new name for a concept the current Epic/decision names differently, or prose that contradicts the schema beside it.
 **Evidence:** PR #3 `docs/decisions/epic-01/e1-s3-draft-publication-lifecycle.md:15` — "the language … can be simplified … Confer with WRITING_STYLE.MD"; the methodology requires "terminology from the current governing decisions".
 
@@ -273,7 +273,7 @@ records.
 ### REPO-WRITING-01 — Use standard terms and the rejected-word replacements
 Use the repository's plain term for a concept: `database` not "store", "request body" not "envelope";
 avoid jargon such as "backstop" in favor of words a reader can resolve.
-**Applies to:** `apps/**`, `apis/**`, `packages/**`, `dev-docs/**`, `**/*.md` · **Check:** mechanical · **Severity:** low
+**Applies to:** `apps/**`, `apis/**`, `packages/**`, `**/*.md` · **Check:** mechanical · **Severity:** low
 **Flag:** The words `store`/`storage` for the database layer, `envelope` for the request body, `backstop`, or other unexplained shorthand in code and prose.
 **Evidence:** PR #9 `apps/control-api/src/workflows/store.ts:24` — "Let's swap 'store' language everywhere to 'database'"; PR #12 `apps/control-api/src/features/workflows/create.ts:54` — "Can we rename from 'envelope' to a more standard term?"; PR #9 `packages/database/migrations/002_revisions.ts:32` — "Let's not use language like 'backstop' vs more clear terms - refer to Google style dictionary".
 
@@ -312,10 +312,8 @@ no context.
 ### REPO-DOC-05 — Write prose for its reader
 Documentation leads with what the reader must understand and explains responsibilities, interactions,
 and reasons before detailed mechanisms. Use plain causal language, distinguish current behavior from
-proposals and future scope, and match detail to the document's purpose. The canonical writing and
-self-review guidance lives in `rostrum-dev-docs/writing-style.md`, with separate blueprint and technical
-design guides; `AGENTS.md` directs authors to the local checkout.
-**Applies to:** `dev-docs/**`, `**/*.md` · **Check:** judgment · **Severity:** low
+proposals and future scope, and match detail to the document's purpose.
+**Applies to:** `**/*.md` · **Check:** judgment · **Severity:** low
 **Flag:** An overview that catalogs implementation details without explaining the required behavior; a list of components with no explanation of their interaction; unexplained shorthand, promotional wording, or editing-process narration that obscures the subject. Name the concrete reading burden, not a preferred phrasing.
 **Evidence:** PR #3 `docs/decisions/epic-01/e1-s3-draft-publication-lifecycle.md:15` — "the language being used here can be simplified such that it can be easily understood by a junior software engineer without impacting the level of detail"; `AGENTS.md` "Writing style" is the governing rule.
 

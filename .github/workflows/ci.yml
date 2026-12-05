@@ -8,25 +8,6 @@ jobs:
   check:
     name: Install, typecheck, lint, test
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:17-alpine
-        env:
-          POSTGRES_USER: rostrum
-          POSTGRES_PASSWORD: rostrum
-          POSTGRES_DB: rostrum
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U rostrum -d rostrum"
-          --health-interval 2s
-          --health-timeout 3s
-          --health-retries 15
-    env:
-      DATABASE_URL: postgres://rostrum:rostrum@127.0.0.1:5432/rostrum
-      DATABASE_TLS: false
-      ALLOW_INSECURE_LOCAL: true
-      NODE_ENV: test
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -42,5 +23,3 @@ jobs:
         run: bun run lint
       - name: Test
         run: bun run test
-      - name: Smoke boot
-        run: bun run --filter "@rostrum/daemon" smoke

@@ -2,4 +2,4 @@
 
 Repository support scripts, run through their root `package.json` commands.
 
-- `setup-dev-docs.ts` clones the independent development-documentation repository into the ignored `dev-docs/` checkout when absent.
+- `review/` runs the automated code review (`bun run review`), records maintainer decisions on findings (`bun run review:adjudicate`), and summarizes past reviews (`bun run review:retrospective`). Its prompts and rules live in `.github/skills/code-review/`.

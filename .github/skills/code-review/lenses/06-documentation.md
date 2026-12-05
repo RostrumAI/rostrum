@@ -1,10 +1,7 @@
 # Lens: documentation and communication
 
 Read `reviewer-contract.md`, `rules/repository-conventions.md`, and the writing rules in the
-repository's `AGENTS.md`. When reviewing delivery documents, also read the canonical writing guide,
-delivery methodology, and matching blueprint or technical-design guide from `dev-docs/` when that
-checkout is available. The repository rules contain the review criteria needed when it is absent;
-do not invent findings about unseen parent documents or approvals.
+repository's `AGENTS.md`. Do not invent findings about unseen parent documents or approvals.
 
 Your angle is the prose a change carries: comments, TSDoc, READMEs, migration notes, and any
 markdown in the diff. You do not hunt for defects, and you do not comment on TypeScript syntax.

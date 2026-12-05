@@ -17,7 +17,7 @@ import { scanSourceLines } from "./source-text.ts";
 const MODULE_ROOTS = ["apps", "apis", "packages", "scripts"];
 
 /** Directory names that hold no reviewed module. */
-const EXCLUDED_SEGMENTS = ["node_modules", "dist", "coverage", "tmp", "dev-docs"];
+const EXCLUDED_SEGMENTS = ["node_modules", "dist", "coverage", "tmp"];
 
 /** Workspace manifests, which map a package name to the modules it exports. */
 const WORKSPACE_MANIFESTS = "{apps,apis,packages}/*/package.json";
